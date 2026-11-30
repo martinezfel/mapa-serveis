@@ -418,6 +418,19 @@ function render() {
   pintaMapa(); sintesi(sel); pintaLegal(); pintaTaula(sel); pintaNota();
 }
 initControls(); initMapa(); render();
+
+/* ---------- Alçada automàtica dins d'un iframe (Liferay) ---------- */
+(function () {
+  if (window.parent === window) return;
+  let darrera = 0;
+  const envia = () => {
+    const h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (Math.abs(h - darrera) > 2) { darrera = h; window.parent.postMessage({ font: 'casm-mapa-serveis', alcada: h }, '*'); }
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(envia).observe(document.body);
+  window.addEventListener('load', envia);
+  envia();
+})();
 </script>
 </body>
 </html>
